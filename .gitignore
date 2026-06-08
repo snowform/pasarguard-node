@@ -33,3 +33,6 @@ xray-core/
 certs/
 generated/
 pasarguard-node*
+certs-prod/
+certs-prod/
+Dockerfile.orig
