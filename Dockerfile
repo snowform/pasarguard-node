@@ -1,19 +1,21 @@
-FROM --platform=$BUILDPLATFORM golang:1.26.2-alpine AS builder
+FROM golang:1.26.2-alpine AS builder
 
-ARG TARGETOS
-ARG TARGETARCH
 
-RUN apk update && apk add --no-cache make curl bash
+RUN apk update && apk add --no-cache make curl bash git
 
 WORKDIR /src
+ENV GOPROXY=https://goproxy.io,direct
+ENV GONOSUMDB=*
+ENV GOFLAGS=-mod=mod
+ENV GOPRIVATE=*
 
 COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} make NAME=main build
-RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} make install_xray
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 make NAME=main build
+RUN GOOS=linux GOARCH=amd64 make install_xray
 
 # ─────────────────────────────────────────────
 FROM alpine:latest

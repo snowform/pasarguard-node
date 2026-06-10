@@ -1,0 +1,11 @@
+{
+  "registry": "registry.rataserver.ir",
+  "image_name": "pasarguard-node",
+  "tag": "v10",
+  "full_image": "registry.rataserver.ir/pasarguard-node:v10",
+  "api_key": "a6d50a47-0415-4f3c-8cd5-d15484481cfa",
+  "grpc_port": "62050",
+  "repo_url": "https://github.com/snowform/pasarguard-node.git",
+  "work_dir": "/opt/pasarguard-node",
+  "built_at": "20260609-115117"
+}
