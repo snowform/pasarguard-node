@@ -1,9 +1,0 @@
-{
-  "full_image": "registry.rataserver.ir/pasarguard-node:v9",
-  "registry": "registry.rataserver.ir",
-  "image_name": "pasarguard-node",
-  "tag": "v9",
-  "api_key": "2a3300f9-394e-40d5-a01f-8a74cb66fc81",
-  "grpc_port": "62050",
-  "built_at": "20260609-110726"
-}

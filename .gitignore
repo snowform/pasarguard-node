@@ -36,3 +36,4 @@ pasarguard-node*
 certs-prod/
 certs-prod/
 Dockerfile.orig
+*.json
